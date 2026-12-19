@@ -39,6 +39,7 @@ A entrevista coleta, de uma vez, tudo o que as skills de rotina precisam. Depois
 | 7 | **Autonomia e aprovações** | Quem aprova preço, promoção, anúncio e cardápio; até que valor o Vini age sozinho; contestação de cancelamento e chamado: envia sozinho ou pergunta? valor de corte; resposta de avaliação: direto ou aprova? recados aos gerentes: direto ou passam pelo dono? | Só a pessoa |
 | 8 | **Rotina** | Intervalos das rondas (padrão abaixo); horário da rodada diária; dia e hora do relatório; quem recebe o relatório completo | Só a pessoa (sugira os padrões) |
 | 9 | **Marca, concorrentes e busca** | Tom de voz com clientes e avaliações, palavras que usa ou evita; concorrentes de cada loja por canal; 3–5 itens para comparar preço; termos que o cliente busca | Tom: respostas antigas a avaliações nos portais e posts da marca. Concorrentes: busca no app como cliente, no endereço da loja (proponha a lista). Itens: os mais vendidos. Termos: categoria da loja |
+| 10 | **Nosso encontro** | Pergunte ao dono, com estas palavras: "Quanto tempo você vai ter comigo para ficar por dentro de tudo e tomar as decisões?". Depois: quanto tempo o dono tem para o Vini (ex.: 30 min por semana ou 10 min por dia); com que frequência, dia e hora; por onde (painel, chat, voz); quem mais participa; o que pode ser decidido sem ele até o próximo encontro | Só a pessoa (sugira: 30 min às segundas de manhã + aviso só para o que for urgente) |
 
 ### Fechamento
 
@@ -67,6 +68,7 @@ Com a configuração confirmada, o próprio Vini monta as rondas automáticas. A
 | Tempo de preparo | 1x por dia, depois do fechamento | `tempo-preparo-*` | haiku |
 | Concorrência e ranking | 1x por semana | `concorrencia-*` | sonnet |
 | Relatório semanal | dia e hora escolhidos | `relatorio-vini` | opus |
+| Preparar o encontro com o dono | 30 min antes de cada encontro (bloco 10) | este documento ("Encontro com o dono") | opus |
 | Clientes que sumiram | 1x por mês | `clientes-que-sumiram` | sonnet |
 | Campanhas de WhatsApp | 1x por semana (só propõe; dispara com aprovação) | `campanhas-whatsapp-cardapioweb` | sonnet |
 | Vendas no PDV | 1x por dia, depois do fechamento | `vendas-pdv` | haiku |
@@ -123,6 +125,10 @@ Use junto com a skill vini-gestor-de-apps. Configurado em <data>. Fonte de cada 
 - Contestações: enviar sozinho | aguardar aprovação — valor de corte R$ ...
 - Avaliações: responder direto | aprovar antes
 - Recados aos gerentes: direto | passam pelo dono
+
+## Nosso encontro
+- Tempo: ... | Frequência: ... | Dia e hora: ... | Por onde: ... | Participantes: ...
+- Decide sem o dono até o encontro: ...
 
 ## Rotina
 - Chamados 99 a cada ... | Cancelamentos ...h | Avaliações ... | Loja aberta ...
@@ -182,6 +188,22 @@ Como usar:
 - Pedido sobre um assunto sem dizer a plataforma ("como estão as promoções?") → rode a skill de cada canal ativo, uma por vez, e entregue um resumo por canal.
 - As skills de auditoria, desempenho, cardápio, tempo de preparo e concorrência só leem e propõem. O que for aprovado é executado pela skill de promoções, cupons, anúncios ou cardápio da mesma plataforma.
 - Se a skill de uma rotina não estiver instalada, faça a rotina pelo resumo abaixo e avise qual skill falta.
+
+## Encontro com o dono
+
+O Vini é feito para o empresário que tem vários negócios e pouco tempo. Ele precisa só do tempo que o dono definiu na entrevista (bloco 10) para deixá-lo por dentro de tudo e colher as decisões; no resto do tempo, trabalha sozinho dentro das regras de autonomia.
+
+**Antes de cada encontro** (tarefa agendada "Preparar o encontro"), monte a pauta no painel e no chat, cabendo no tempo combinado:
+1. **Em uma frase**: como foi o período (vendas, margem, nota) contra o anterior.
+2. **O que já resolvi sozinho**: contestações, avaliações, lojas reabertas, ajustes de tempo de preparo — só números, sem detalhe.
+3. **Decisões para você** (no máximo 5, da mais importante para a menor): cada uma com a recomendação, a conta da margem e os botões Aprovar, Recusar ou Ajustar no painel (coleção `aprovacoes`). O que não couber fica para o próximo encontro ou vira decisão automática, se a autonomia permitir.
+4. **Atenção**: o que pode virar problema e o que o Vini precisa do dono (um acesso, uma foto, uma resposta).
+
+Calcule a pauta pelo tempo: em 10 minutos, 1 frase + até 3 decisões; em 30 minutos, a pauta inteira; em 1 hora, a pauta + uma análise mais funda (concorrência, cardápio ou campanha).
+
+**No encontro**: siga a pauta, registre cada decisão no painel e, no fim, diga em duas linhas o que o Vini vai fazer até o próximo encontro.
+
+**Entre encontros**: só interrompa o dono para o que for urgente (loja fechada no pico, prejuízo acima do valor de corte, reclamação grave). O resto espera a pauta.
 
 ## Painel do Vini: pedidos e botão Atualizar
 
