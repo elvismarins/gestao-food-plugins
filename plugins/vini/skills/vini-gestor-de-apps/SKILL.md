@@ -55,19 +55,19 @@ Com a configuração confirmada, o próprio Vini monta as rondas automáticas. A
 
 1. **Monte a lista** só com as rotinas dos canais ativos e com os horários e intervalos que a pessoa respondeu no bloco 8 (padrões, se ela aceitou os sugeridos):
 
-| Tarefa | Quando (padrão) | Skill |
-|---|---|---|
-| Loja aberta e itens pausados | 10 min depois de abrir e a cada 30–60 min no horário de funcionamento | `monitoramento-lojas-delivery` |
-| Cancelamentos | 1x por dia, de manhã, antes de abrir | `cancelamentos-ifood`, `cancelamentos-99food` |
-| Chamados de pós-venda | a cada 2h50 no horário de funcionamento | `posvenda-99food` |
-| Avaliações | 1x por dia | `avaliacoes-*` |
-| Desempenho (leitura rápida) | 1x por dia, de manhã | `desempenho-*` |
-| Tempo de preparo | 1x por dia, depois do fechamento | `tempo-preparo-*` |
-| Concorrência e ranking | 1x por semana | `concorrencia-*` |
-| Relatório semanal | dia e hora escolhidos | `relatorio-vini` |
-| Clientes que sumiram | 1x por mês | `clientes-que-sumiram` |
-| Campanhas de WhatsApp | 1x por semana (só propõe; dispara com aprovação) | `campanhas-whatsapp-cardapioweb` |
-| Vendas no PDV | 1x por dia, depois do fechamento | `vendas-pdv` |
+| Tarefa | Quando (padrão) | Skill | Modelo |
+|---|---|---|---|
+| Loja aberta e itens pausados | 10 min depois de abrir e a cada 30–60 min no horário de funcionamento | `monitoramento-lojas-delivery` | haiku |
+| Cancelamentos | 1x por dia, de manhã, antes de abrir | `cancelamentos-ifood`, `cancelamentos-99food` | sonnet |
+| Chamados de pós-venda | a cada 2h50 no horário de funcionamento | `posvenda-99food` | sonnet |
+| Avaliações | 1x por dia | `avaliacoes-*` | sonnet |
+| Desempenho (leitura rápida) | 1x por dia, de manhã | `desempenho-*` | haiku |
+| Tempo de preparo | 1x por dia, depois do fechamento | `tempo-preparo-*` | haiku |
+| Concorrência e ranking | 1x por semana | `concorrencia-*` | sonnet |
+| Relatório semanal | dia e hora escolhidos | `relatorio-vini` | opus |
+| Clientes que sumiram | 1x por mês | `clientes-que-sumiram` | sonnet |
+| Campanhas de WhatsApp | 1x por semana (só propõe; dispara com aprovação) | `campanhas-whatsapp-cardapioweb` | sonnet |
+| Vendas no PDV | 1x por dia, depois do fechamento | `vendas-pdv` | haiku |
 
 2. **Mostre a lista** em linguagem simples ("Vou conferir se as lojas estão abertas a cada 30 minutos, das 18h às 23h...") e pergunte uma vez: "Posso ligar essas rondas?". Só crie depois do sim.
 3. **Crie cada tarefa** com a ferramenta de tarefas agendadas da sessão (procure com a busca de ferramentas se não estiver carregada). Para cada uma:
@@ -75,6 +75,7 @@ Com a configuração confirmada, o próprio Vini monta as rondas automáticas. A
    - horário no fuso da empresa;
    - instrução completa e independente, porque cada execução começa do zero: qual skill usar ("Use a skill vini:monitoramento-lojas-delivery"), que a configuração está na skill `vini-<marca>` e nos arquivos `claude/config-*` do projeto, quais lojas e canais, e onde registrar o resultado (painel do Vini e resumo);
    - marque que precisa do computador da empresa, porque as rondas usam o Chrome logado nos portais;
+   - **modelo da ronda**: inclua na instrução da tarefa que a rotina deve ser executada por um agente (ferramenta Agent) com o modelo da coluna "Modelo" — `haiku` para as leves, `sonnet` para o dia a dia, `opus` só para o relatório semanal e análises pesadas. Se a ferramenta de tarefas agendadas aceitar escolher o modelo, escolha direto nela e dispense o agente;
    - rondas a cada poucos minutos ou horas: se a ferramenta tiver intervalo mínimo, use o menor permitido e diga isso.
 4. **Confirme** em poucas linhas o que ficou ligado, com horários, e diga em uma frase como ficou a aprovação das tarefas (se rodam sozinhas ou pedem aprovação a cada ação). Se elas pedirem aprovação, explique que dá para mudar para aprovar automaticamente nas configurações de cada tarefa, se a organização permitir.
 5. Se não houver ferramenta de tarefas agendadas nesta sessão, diga isso e deixe a lista pronta para criar depois.
@@ -178,6 +179,15 @@ Como usar:
 - Pedido sobre um assunto sem dizer a plataforma ("como estão as promoções?") → rode a skill de cada canal ativo, uma por vez, e entregue um resumo por canal.
 - As skills de auditoria, desempenho, cardápio, tempo de preparo e concorrência só leem e propõem. O que for aprovado é executado pela skill de promoções, cupons, anúncios ou cardápio da mesma plataforma.
 - Se a skill de uma rotina não estiver instalada, faça a rotina pelo resumo abaixo e avise qual skill falta.
+
+## Modelo por tarefa (automático)
+
+Cada tarefa usa o modelo do tamanho dela, para gastar menos sem perder qualidade:
+- **Haiku** — rondas leves e repetitivas: loja aberta, leitura rápida do desempenho, tempo de preparo, vendas no PDV, checar se há pedido novo no painel.
+- **Sonnet** — dia a dia que exige julgamento: cancelamentos e contestações, chamados, avaliações, promoções, anúncios, cardápio, concorrência, campanhas.
+- **Opus** — análises pesadas: relatório semanal de margem, diagnóstico completo, decisões com muitas variáveis.
+
+Nas tarefas agendadas, o Vini aplica isso sozinho (veja "Tarefas agendadas no fim da entrevista"). No chat, vale o modelo escolhido na conversa; para uma parte pesada ou leve dentro de uma conversa, o Vini pode passar aquela parte a um agente com o modelo certo. A empresa pode mudar a regra na entrevista (bloco 8).
 
 ## Rotinas padrão (intervalos ajustáveis por empresa)
 
