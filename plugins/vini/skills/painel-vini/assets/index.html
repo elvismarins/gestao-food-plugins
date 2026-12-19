@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel do Vini</title>
+<link rel="icon" href="ic-sorriso.png">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
+<style>
+:root{color-scheme:light;--bg:#f5f6f8;--card:#fff;--ink:#16181d;--mut:#6b7280;--line:#e6e8ec;--acc:#E8590C;--ok:#1f9d55;--warn:#d97706;--bad:#dc2626;--blue:#2563eb;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{max-width:1240px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.av{width:46px;height:46px;border-radius:50%;background:#ADF0D8;overflow:hidden;flex:none;display:grid;place-items:center}.av img{width:88%;height:88%;object-fit:contain;display:block;margin-top:4px}
+.hello{display:flex;gap:12px;align-items:center;background:#ADF0D8;border-radius:var(--r);padding:12px 16px}.hello img{width:64px;height:64px;object-fit:contain}
+.inst{border:0;background:#0B4A3F;color:#fff;border-radius:9px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.ask{display:flex;gap:8px;margin-top:10px}.ask input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
+.ped{font-size:12.5px;color:var(--mut);margin-top:8px;display:grid;gap:4px}
+tr.grp td{background:#f7f8fa;font-weight:700;font-size:12.5px}tr.sub td{color:var(--mut);font-size:12.5px;border-bottom:1px solid var(--line)}.hello b{font-size:15px;display:block;color:#0B4A3F}.hello span{font-size:13px;color:#2f5f55}
+.tt b{font-size:16px;display:block}.tt span{color:var(--mut);font-size:12px}
+.sp{flex:1}
+.seg{display:flex;background:#eef0f3;border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:6px 11px;border-radius:8px;font:inherit;font-size:13px;color:var(--mut);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600}
+.badge{font-size:11px;padding:3px 8px;border-radius:99px;background:#fff4e5;color:#9a5b00;border:1px solid #fde2b8}
+main{max-width:1240px;margin:0 auto;padding:18px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+h2{font-size:14px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+h2 .n{background:var(--acc);color:#fff;font-size:11px;border-radius:99px;padding:1px 7px}
+h2 small{color:var(--mut);font-weight:400;margin-left:auto;font-size:12px}
+.alerts{display:flex;gap:10px;overflow-x:auto;padding-bottom:2px}
+.al{min-width:250px;flex:1;border-radius:12px;padding:11px 12px;border:1px solid var(--line);background:#fff;display:flex;gap:10px;align-items:flex-start}
+.al .dot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:none}
+.al.alta{border-color:#fbcaca;background:#fff6f6}.al.alta .dot{background:var(--bad)}
+.al.media{border-color:#fde2b8;background:#fffaf2}.al.media .dot{background:var(--warn)}
+.al.baixa .dot{background:var(--blue)}
+.al p{margin:0;font-size:13px}.al small{color:var(--mut);font-size:11.5px}
+.al button{margin-left:auto;border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:12px;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px 14px}
+.kpi span{color:var(--mut);font-size:12px}.kpi b{display:block;font-size:22px;margin:3px 0 2px;letter-spacing:-.3px}
+.d{font-size:12px;font-weight:600}.d.up{color:var(--ok)}.d.dn{color:var(--bad)}.d.nt{color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mut);font-weight:500;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid #f0f1f4;white-space:nowrap}
+td.num,th.num{text-align:right}
+tr:last-child td{border-bottom:0}
+.ch{display:inline-flex;align-items:center;gap:6px}.ch i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.pill{font-size:11.5px;padding:2px 8px;border-radius:99px;font-weight:600}
+.p-ok{background:#e8f7ee;color:var(--ok)}.p-at{background:#fff4e5;color:#b45309}.p-cr{background:#fdecec;color:var(--bad)}.p-mu{background:#eef0f3;color:var(--mut)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:6px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}
+.stack{flex:1;width:100%;max-width:38px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden}
+.col small{color:var(--mut);font-size:11px}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:8px}
+.q{display:grid;gap:10px}
+.ap{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}
+.ap .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 7px;border-radius:6px;background:#eef0f3;color:#374151;font-weight:600}
+.ap h3{margin:0;font-size:14px}
+.ap p{margin:0;color:#374151;font-size:13px}
+.conta{background:#f8f9fb;border-radius:9px;padding:8px 10px;font-size:12.5px;color:#374151;white-space:pre-line}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}
+.btn.no{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.done{font-size:12.5px;color:var(--mut)}
+.rt{display:grid;gap:2px}
+.r{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid #f0f1f4}
+.r:last-child{border-bottom:0}
+.r .s{width:10px;height:10px;border-radius:50%}
+.r b{font-size:13px;display:block}.r span{color:var(--mut);font-size:12px}
+.r .w{text-align:right;font-size:12px;color:var(--mut)}
+.empty{color:var(--mut);font-size:13px;padding:14px 4px;text-align:center}
+.foot{color:var(--mut);font-size:12px;text-align:center;padding:4px 0 20px}
+.toggle{display:flex;gap:6px;margin-bottom:10px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.top{padding:10px 12px}main{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+ <div class="av"><img id="avImg" src="ic-sorriso.png" alt="Vini"></div>
+ <div class="tt"><b>Vini · <span id="emp" style="color:inherit;font-size:16px">Painel</span></b><span id="upd">Carregando…</span></div>
+ <span id="ex" class="badge" hidden>Dados de exemplo</span>
+ <div class="sp"></div>
+ <button class="btn" id="refresh" title="Pede ao Vini para puxar os dados agora">⟳ Atualizar</button>
+ <button class="inst" id="inst" hidden>Instalar como app</button>
+</div><div class="top" style="padding-top:0">
+ <div class="seg" id="fMarca"></div>
+ <div class="seg" id="fCanal"></div>
+ <div class="seg" id="fLoja"></div>
+</div></header>
+
+<main>
+ <section class="hello"><img id="hiImg" src="ic-sorriso.png" alt=""><div style="flex:1"><b id="hiT">Oi! Tudo em dia por aqui.</b><span id="hiS">Carregando…</span>
+  <div class="ask"><input id="askIn" placeholder="Peça algo ao Vini (ex.: ver por que uma loja caiu num app)"><button class="btn ok" id="askBt">Pedir</button></div>
+  <div class="ped" id="ped"></div></div></section>
+ <section class="card"><h2>Alertas do dia <span class="n" id="nAl">0</span><small>Resolvido some da lista</small></h2><div class="alerts" id="alerts"></div></section>
+
+ <section class="kpis" id="kpis"></section>
+
+ <div class="grid2">
+  <div style="display:grid;gap:18px">
+   <section class="card"><h2>Por canal e loja <small>cada canal com as suas lojas · semana atual × anterior</small></h2><div style="overflow-x:auto"><table id="tab"></table></div></section>
+   <section class="card"><h2>Vendas por dia <small>últimos 7 dias</small></h2><div class="chart" id="chart"></div><div class="leg" id="leg"></div></section>
+   <section class="card"><h2>Rotinas do Vini <small>última ronda e próxima</small></h2><div class="rt" id="rot"></div></section>
+  </div>
+  <section class="card"><h2>Aprovações <span class="n" id="nAp">0</span><small>só executa com o seu ok</small></h2>
+   <div class="toggle seg" id="fAp"></div>
+   <div class="q" id="ap"></div></section>
+ </div>
+ <div class="foot" id="foot"></div>
+</main>
+
+<script>
+const CANAIS={ifood:["iFood","#ea1d2c"],"99food":["99Food","#f7b500"],cardapioweb:["CardápioWeb","#2563eb"]};
+const ST={ok:["#1f9d55","Em dia"],atencao:["#d97706","Atenção"],erro:["#dc2626","Falhou"],pausada:["#9ca3af","Pausada"]};
+let db=null,K=[],A=[],R=[],L=[],P=[],META={},CTRL={},fm="todas",fl="todas",fc="todos",fa="pendente";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=v=>(Number(v)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const brl2=v=>(Number(v)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const pct=v=>(Number(v)||0).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";
+const dl=(v,inv)=>{if(v==null||isNaN(v))return'<span class="d nt">—</span>';const up=v>0,good=inv?!up:up;return`<span class="d ${v===0?"nt":good?"up":"dn"}">${up?"▲":v<0?"▼":"•"} ${pct(Math.abs(v))}</span>`};
+
+function filtros(){
+ const marcas=[...new Set(K.map(k=>k.marca).filter(Boolean))];
+ $("fMarca").hidden=marcas.length<2;
+ $("fMarca").innerHTML=["todas",...marcas].map(m=>`<button class="${m===fm?"on":""}" data-m="${esc(m)}">${m==="todas"?"Todas as marcas":esc(m)}</button>`).join("");
+ const km=K.filter(okM);
+ const cs=["todos",...new Set(km.map(k=>k.canal))];
+ if(!cs.includes(fc))fc="todos";
+ $("fCanal").innerHTML=cs.map(c=>`<button class="${c===fc?"on":""}" data-c="${esc(c)}">${c==="todos"?"Todos os canais":esc((CANAIS[c]||[c])[0])}</button>`).join("");
+ const lojas=["todas",...new Set(km.filter(okC).map(k=>k.loja))];
+ if(!lojas.includes(fl))fl="todas";
+ $("fLoja").innerHTML=lojas.map(l=>`<button class="${l===fl?"on":""}" data-l="${esc(l)}">${l==="todas"?"Todas as lojas":esc(l)}</button>`).join("");
+ const ops=[["pendente","Pendentes"],["aprovado","Aprovadas"],["recusado","Recusadas"]];
+ $("fAp").innerHTML=ops.map(([v,t])=>`<button class="${v===fa?"on":""}" data-a="${v}">${t}</button>`).join("");
+}
+const okM=x=>fm==="todas"||!x.marca||x.marca===fm;
+const okL=x=>fl==="todas"||x.loja===fl||x.loja==="Todas";
+const okC=x=>fc==="todos"||x.canal===fc||!x.canal;
+
+function kpis(){
+ const k=K.filter(x=>okM(x)&&okL(x)&&okC(x));
+ const sum=f=>k.reduce((a,x)=>a+(Number(x[f])||0),0);
+ const vend=sum("vendas"),vendA=sum("vendasAnt"),ped=sum("pedidos"),pedA=sum("pedidosAnt"),can=sum("cancel"),canA=sum("cancelAnt");
+ const tick=ped?vend/ped:0,tickA=pedA?vendA/pedA:0;
+ const mg=vend?k.reduce((a,x)=>a+(x.margem||0)*(x.vendas||0),0)/vend:0,mgA=vendA?k.reduce((a,x)=>a+(x.margemAnt||0)*(x.vendasAnt||0),0)/vendA:0;
+ const nt=k.filter(x=>x.nota).length?k.reduce((a,x)=>a+(x.nota||0)*(x.pedidos||0),0)/Math.max(1,k.filter(x=>x.nota).reduce((a,x)=>a+(x.pedidos||0),0)):0;
+ const ntA=k.filter(x=>x.notaAnt).length?k.reduce((a,x)=>a+(x.notaAnt||0)*(x.pedidosAnt||0),0)/Math.max(1,k.filter(x=>x.notaAnt).reduce((a,x)=>a+(x.pedidosAnt||0),0)):0;
+ const ch=(a,b)=>b?(a-b)/b*100:null;
+ const mmin=META.margemMin;
+ const card=(t,v,d,sub)=>`<div class="kpi"><span>${t}</span><b>${v}</b>${d}${sub?` <span style="font-size:11.5px">${sub}</span>`:""}</div>`;
+ $("kpis").innerHTML=!k.length?'<div class="kpi" style="grid-column:1/-1"><div class="empty">Sem números ainda. O Vini preenche na leitura do Desempenho.</div></div>':
+  card("Vendas",brl(vend),dl(ch(vend,vendA)))+
+  card("Pedidos",ped.toLocaleString("pt-BR"),dl(ch(ped,pedA)))+
+  card("Ticket médio",brl2(tick),dl(ch(tick,tickA)))+
+  card("Margem por pedido",pct(mg),dl(mg-mgA),mmin?(mg<mmin?'<span class="pill p-cr">abaixo da mínima</span>':`mín. ${pct(mmin)}`):"")+
+  card("Nota média",nt?nt.toLocaleString("pt-BR",{maximumFractionDigits:2}):"—",dl(nt&&ntA?ch(nt,ntA):null))+
+  card("Cancelamentos",can,dl(ch(can,canA),true),ped?pct(can/ped*100)+" dos pedidos":"");
+}
+
+function tabela(){
+ const k=K.filter(x=>okM(x)&&okL(x)&&okC(x));
+ if(!k.length){$("tab").innerHTML='<tr><td class="empty">Sem dados.</td></tr>';return}
+ const mmin=META.margemMin,multiM=fm==="todas"&&new Set(k.map(x=>x.marca)).size>1;
+ const row=x=>{const v=x.vendasAnt?(x.vendas-x.vendasAnt)/x.vendasAnt*100:null;
+  const mcls=mmin==null?"p-mu":x.margem<mmin?"p-cr":x.margem<(META.margemIdeal||mmin+4)?"p-at":"p-ok";
+  return`<tr><td>${multiM&&x.marca?esc(x.marca)+" · ":""}${esc(x.loja)}</td><td class="num">${brl(x.vendas)}</td><td class="num">${dl(v)}</td><td class="num">${esc(x.pedidos)}</td><td class="num">${brl2(x.pedidos?x.vendas/x.pedidos:0)}</td><td class="num"><span class="pill ${mcls}">${pct(x.margem)}</span></td><td class="num">${x.nota?esc(x.nota):"—"}</td><td class="num">${esc(x.cancel||0)}</td></tr>`};
+ const ordem=Object.keys(CANAIS);const canais=[...new Set(k.map(x=>x.canal))].sort((a,b)=>(ordem.indexOf(a)+99*(ordem.indexOf(a)<0))-(ordem.indexOf(b)+99*(ordem.indexOf(b)<0)));
+ let h=`<tr><th>Loja</th><th class="num">Vendas</th><th class="num">Var.</th><th class="num">Pedidos</th><th class="num">Ticket</th><th class="num">Margem</th><th class="num">Nota</th><th class="num">Canc.</th></tr>`;
+ canais.forEach(c=>{const g=k.filter(x=>x.canal===c).sort((a,b)=>(a.marca+a.loja).localeCompare(b.marca+b.loja));const cc=CANAIS[c]||[c,"#999"];
+  h+=`<tr class="grp"><td colspan="8"><span class="ch"><i style="background:${cc[1]}"></i>${esc(cc[0])}</span> · ${g.length} loja${g.length>1?"s":""}</td></tr>`+g.map(row).join("");
+  if(g.length>1){const s=f=>g.reduce((a,x)=>a+(Number(x[f])||0),0);const ve=s("vendas"),va=s("vendasAnt"),pe=s("pedidos");const mg=ve?g.reduce((a,x)=>a+(x.margem||0)*(x.vendas||0),0)/ve:0;
+   h+=`<tr class="sub"><td>Total ${esc(cc[0])}</td><td class="num">${brl(ve)}</td><td class="num">${dl(va?(ve-va)/va*100:null)}</td><td class="num">${pe}</td><td class="num">${brl2(pe?ve/pe:0)}</td><td class="num">${pct(mg)}</td><td class="num"></td><td class="num">${s("cancel")}</td></tr>`}});
+ $("tab").innerHTML=h;
+}
+function grafico(){
+ const k=K.filter(x=>okM(x)&&okL(x)&&okC(x)&&Array.isArray(x.serie));
+ const dias=META.dias||["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+ if(!k.length){$("chart").innerHTML='<div class="empty" style="width:100%">Sem série diária.</div>';$("leg").innerHTML="";return}
+ const canais=[...new Set(k.map(x=>x.canal))];
+ const tot=dias.map((_,i)=>canais.map(c=>k.filter(x=>x.canal===c).reduce((a,x)=>a+(Number(x.serie[i])||0),0)));
+ const mx=Math.max(1,...tot.map(t=>t.reduce((a,b)=>a+b,0)));
+ $("chart").innerHTML=dias.map((d,i)=>{const s=tot[i].reduce((a,b)=>a+b,0);return`<div class="col" title="${esc(d)}: ${brl(s)}"><small>${s>=1000?Math.round(s/1000)+"k":Math.round(s)}</small><div class="stack" style="height:${s/mx*100}%;flex:none">${canais.map((c,j)=>`<div style="height:${s?tot[i][j]/s*100:0}%;background:${(CANAIS[c]||[0,"#999"])[1]}"></div>`).join("")}</div><small>${esc(d)}</small></div>`}).join("");
+ $("leg").innerHTML=canais.map(c=>`<span class="ch"><i style="background:${(CANAIS[c]||[0,"#999"])[1]}"></i>${esc((CANAIS[c]||[c])[0])}</span>`).join("");
+}
+
+function alertas(){
+ const a=L.filter(x=>!x.resolvido&&okM(x)&&okL(x)&&okC(x)).sort((p,q)=>({alta:0,media:1,baixa:2}[p.nivel]??3)-({alta:0,media:1,baixa:2}[q.nivel]??3));
+ $("nAl").textContent=a.length;
+ $("alerts").innerHTML=a.length?a.map(x=>`<div class="al ${esc(x.nivel)}"><span class="dot"></span><div><p>${esc(x.texto)}</p><small>${esc(x.loja)}${x.canal?" · "+esc((CANAIS[x.canal]||[x.canal])[0]):""} · ${esc(x.hora||"")}</small></div><button data-res="${esc(x.id)}">Resolvido</button></div>`).join(""):'<div class="empty" style="width:100%">Nenhum alerta aberto. Tudo certo por aqui.</div>';
+}
+
+function aprovacoes(){
+ const pend=A.filter(x=>(x.status||"pendente")==="pendente").length;$("nAp").textContent=pend;
+ const a=A.filter(x=>(x.status||"pendente")===fa&&okM(x)&&okL(x)&&okC(x)).sort((p,q)=>String(q.criado||"").localeCompare(String(p.criado||"")));
+ $("ap").innerHTML=a.length?a.map(x=>{const c=x.canal?(CANAIS[x.canal]||[x.canal])[0]:"";
+  const sob=x.sobra!=null?`<span class="pill ${META.margemMin!=null&&x.sobra<META.margemMin?"p-cr":"p-ok"}">sobra ${pct(x.sobra)}</span>`:"";
+  const foot=(x.status||"pendente")==="pendente"?`<div class="acts"><button class="btn ok" data-ok="${esc(x.id)}">Aprovar</button><button class="btn no" data-no="${esc(x.id)}">Recusar</button><button class="btn" data-ob="${esc(x.id)}">Aprovar com ajuste</button></div>`:
+   `<div class="done">${x.status==="aprovado"?"✓ Aprovada":"✕ Recusada"}${x.decididoEm?" em "+esc(x.decididoEm):""}${x.obs?" · "+esc(x.obs):""} · o Vini executa na próxima rodada</div>`;
+  return`<div class="ap"><div class="hd"><span class="tag">${esc(x.tipo||"Proposta")}</span><span class="tag" style="background:#fff">${esc(x.loja||"")}${c?" · "+esc(c):""}</span>${sob}</div><h3>${esc(x.titulo)}</h3>${x.detalhe?`<p>${esc(x.detalhe)}</p>`:""}${x.conta?`<div class="conta">${esc(x.conta)}</div>`:""}${foot}</div>`}).join(""):`<div class="empty">${fa==="pendente"?"Nada esperando aprovação.":"Nada aqui ainda."}</div>`;
+}
+
+function rotinas(){
+ const r=R.filter(x=>okC(x)).sort((a,b)=>(a.ordem||99)-(b.ordem||99));
+ $("rot").innerHTML=r.length?r.map(x=>{const s=ST[x.status]||ST.pausada;const c=x.canal?(CANAIS[x.canal]||[x.canal])[0]:"Todos";
+  return`<div class="r"><span class="s" style="background:${s[0]}" title="${s[1]}"></span><div><b>${esc(x.nome)} <span style="font-weight:400">· ${esc(c)}</span></b><span>${esc(x.resultado||"")}</span></div><div class="w">${esc(x.ultima||"—")}<br>próx. ${esc(x.proxima||"—")}</div></div>`}).join(""):'<div class="empty">Nenhuma rotina registrada.</div>';
+}
+
+function humor(){const al=L.filter(x=>!x.resolvido),pe=A.filter(x=>(x.status||"pendente")==="pendente").length,alta=al.some(x=>x.nivel==="alta");
+ let img="ic-carinho.png",t="Oi! Tudo em dia por aqui.",s="Nenhum alerta aberto e nada esperando você.";
+ if(alta){img="ic-escuta.png";t="Tem coisa pedindo atenção.";s=al.length+" alerta(s) aberto(s)"+(pe?" e "+pe+" aprovação(ões) esperando você.":".");}
+ else if(pe){img="ic-piscadinha.png";t="Deixei umas ideias pra você aprovar.";s=pe+" aprovação(ões) na fila"+(al.length?" e "+al.length+" alerta(s).":".");}
+ else if(al.length){img="ic-escuta.png";t="Estou de olho.";s=al.length+" alerta(s) aberto(s).";}
+ $("hiImg").src=img;$("hiT").textContent=t;$("hiS").textContent=s;
+ const pd=P.slice().sort((a,b)=>String(b.criado||"").localeCompare(String(a.criado||""))).slice(0,4);
+ $("ped").innerHTML=pd.map(x=>`<div>${x.status==="feito"?"✓":x.status==="andamento"?"⏳":"•"} ${esc(x.texto)} <span>· ${esc(x.status==="feito"?"feito":x.status==="andamento"?"em andamento":"na fila do Vini")}${x.resposta?" — "+esc(x.resposta):""}</span></div>`).join("");
+ if(DESK&&DESK.app)DESK.app.dock.setBadge(pe?String(pe):"").catch(()=>{});}
+function draw(){humor();filtros();kpis();tabela();grafico();alertas();aprovacoes();rotinas();
+ $("emp").textContent=META.nome||"Painel";$("ex").hidden=!META.exemplo;
+ let u=META.atualizado?"Atualizado "+META.atualizado:"Gestor de apps e vendas";
+ if(CTRL.status==="pedida")u+=" · atualização pedida às "+(CTRL.pedidoHora||"")+", sai na próxima ronda";
+ else if(CTRL.status==="andamento")u+=" · atualizando agora…";
+ $("upd").textContent=u;
+ const rb=$("refresh");rb.disabled=CTRL.status==="pedida"||CTRL.status==="andamento";rb.textContent=rb.disabled?"⟳ Pedida":"⟳ Atualizar";
+ $("foot").textContent=META.periodo?"Período: "+META.periodo:"";}
+
+document.addEventListener("click",async e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.m){fm=t.dataset.m;draw();return}
+ if(t.dataset.l){fl=t.dataset.l;draw();return}
+ if(t.dataset.c){fc=t.dataset.c;draw();return}
+ if(t.dataset.a){fa=t.dataset.a;draw();return}
+ if(t.id==="inst"){if(DESK)DESK.install[t.dataset.open?"open":"request"]().catch(()=>{});return}
+ if(!db){alert("Sem conexão com o banco agora.");return}
+ if(t.id==="refresh"){t.disabled=true;const d=new Date();try{await db.doc("controle/atualizacao").set({status:"pedida",pedidoEm:d.toISOString(),pedidoHora:d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}),marca:fm==="todas"?"":fm,loja:fl==="todas"?"":fl})}catch(err){t.disabled=false;alert("Não consegui pedir: "+(err&&err.message||err))}return}
+ if(t.id==="askBt"){const v=$("askIn").value.trim();if(!v)return;t.disabled=true;try{await db.collection("pedidos").add({texto:v,status:"fila",marca:fm==="todas"?"":fm,loja:fl==="todas"?"":fl,criado:new Date().toISOString()});$("askIn").value=""}catch(err){alert("Não consegui salvar: "+(err&&err.message||err))}t.disabled=false;return}
+ const now=new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+ try{
+  if(t.dataset.res){t.disabled=true;await db.doc("alertas/"+t.dataset.res).update({resolvido:true,resolvidoEm:now});}
+  else if(t.dataset.ok||t.dataset.no){t.disabled=true;await db.doc("aprovacoes/"+(t.dataset.ok||t.dataset.no)).update({status:t.dataset.ok?"aprovado":"recusado",decididoEm:now});}
+  else if(t.dataset.ob){const o=prompt("Qual ajuste? (ex.: desconto de 15% em vez de 20%)");if(!o)return;t.disabled=true;await db.doc("aprovacoes/"+t.dataset.ob).update({status:"aprovado",obs:"Ajuste: "+o,decididoEm:now});}
+ }catch(err){t.disabled=false;alert("Não consegui salvar: "+(err&&err.message||err));}
+});
+
+let DESK=null;
+(async()=>{try{DESK=await claude.use("desktop");}catch(e){}
+ if(!DESK)return;
+ if(DESK.app){const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");x.fillStyle="#ADF0D8";x.beginPath();x.arc(128,128,128,0,7);x.fill();x.drawImage(im,18,22,220,220);DESK.app.dock.setIcon(c.toDataURL("image/png")).catch(()=>{})};im.src="ic-sorriso.png";
+  DESK.window.setOptions({width:1280,height:860,minWidth:420,minHeight:500}).catch(()=>{});return}
+ const st=await DESK.install.state().catch(()=>"unavailable");const b=$("inst");
+ if(st==="available"){b.hidden=false}else if(st==="installed"&&DESK.install.open){b.hidden=false;b.textContent="Abrir o app";b.dataset.open="1"}
+})();
+(async()=>{
+ draw();
+ const tm=setTimeout(()=>{$("upd").textContent="Sem resposta do banco. Recarregue a página."},10000);
+ db=await claude.use("db");
+ if(!db){clearTimeout(tm);$("upd").textContent="Entre na sua conta para ver os dados.";return}
+ const sub=(col,set)=>db.collection(col).onSnapshot(s=>{clearTimeout(tm);set(s.docs.map(d=>({id:d.id,...d.data()})));draw()},()=>clearTimeout(tm));
+ sub("kpis",v=>K=v);sub("pedidos",v=>P=v);sub("aprovacoes",v=>A=v);sub("rotinas",v=>R=v);sub("alertas",v=>L=v);
+ db.doc("controle/atualizacao").onSnapshot(s=>{CTRL=s.exists?{...s.data()}:{};draw()},()=>{});
+ db.doc("meta/empresa").onSnapshot(s=>{if(s.exists){META={...s.data()};draw()}},()=>{});
+})();
+</script>
+</body>
+</html>
