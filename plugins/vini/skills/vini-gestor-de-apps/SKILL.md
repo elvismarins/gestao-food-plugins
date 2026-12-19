@@ -46,7 +46,39 @@ No fim, mostre um resumo curto por bloco, marcando o que veio do sistema e o que
 
 1. **Crie a skill da empresa** com a ferramenta de propor skills, no **Modelo da skill da empresa** abaixo.
 2. Se houver painel de demandas, registre a configuração e lance uma demanda para cada item pendente.
-3. Avise que, se a skill for salva, o Vini já trabalha com essa empresa, e diga quais rotinas ficam paradas por pendência.
+3. **Crie as tarefas agendadas das rondas** (veja "Tarefas agendadas no fim da entrevista" abaixo), para a empresa não precisar saber o que é tarefa agendada.
+4. Avise que, se a skill for salva, o Vini já trabalha com essa empresa, e diga quais rotinas ficam paradas por pendência.
+
+### Tarefas agendadas no fim da entrevista
+
+Com a configuração confirmada, o próprio Vini monta as rondas automáticas. A pessoa não precisa criar nada.
+
+1. **Monte a lista** só com as rotinas dos canais ativos e com os horários e intervalos que a pessoa respondeu no bloco 8 (padrões, se ela aceitou os sugeridos):
+
+| Tarefa | Quando (padrão) | Skill |
+|---|---|---|
+| Loja aberta e itens pausados | 10 min depois de abrir e a cada 30–60 min no horário de funcionamento | `monitoramento-lojas-delivery` |
+| Cancelamentos | 1x por dia, de manhã, antes de abrir | `cancelamentos-ifood`, `cancelamentos-99food` |
+| Chamados de pós-venda | a cada 2h50 no horário de funcionamento | `posvenda-99food` |
+| Avaliações | 1x por dia | `avaliacoes-*` |
+| Desempenho (leitura rápida) | 1x por dia, de manhã | `desempenho-*` |
+| Tempo de preparo | 1x por dia, depois do fechamento | `tempo-preparo-*` |
+| Concorrência e ranking | 1x por semana | `concorrencia-*` |
+| Relatório semanal | dia e hora escolhidos | `relatorio-vini` |
+| Clientes que sumiram | 1x por mês | `clientes-que-sumiram` |
+| Campanhas de WhatsApp | 1x por semana (só propõe; dispara com aprovação) | `campanhas-whatsapp-cardapioweb` |
+| Vendas no PDV | 1x por dia, depois do fechamento | `vendas-pdv` |
+
+2. **Mostre a lista** em linguagem simples ("Vou conferir se as lojas estão abertas a cada 30 minutos, das 18h às 23h...") e pergunte uma vez: "Posso ligar essas rondas?". Só crie depois do sim.
+3. **Crie cada tarefa** com a ferramenta de tarefas agendadas da sessão (procure com a busca de ferramentas se não estiver carregada). Para cada uma:
+   - nome curto e claro ("Vini · Loja aberta");
+   - horário no fuso da empresa;
+   - instrução completa e independente, porque cada execução começa do zero: qual skill usar ("Use a skill vini:monitoramento-lojas-delivery"), que a configuração está na skill `vini-<marca>` e nos arquivos `claude/config-*` do projeto, quais lojas e canais, e onde registrar o resultado (painel do Vini e resumo);
+   - marque que precisa do computador da empresa, porque as rondas usam o Chrome logado nos portais;
+   - rondas a cada poucos minutos ou horas: se a ferramenta tiver intervalo mínimo, use o menor permitido e diga isso.
+4. **Confirme** em poucas linhas o que ficou ligado, com horários, e diga em uma frase como ficou a aprovação das tarefas (se rodam sozinhas ou pedem aprovação a cada ação). Se elas pedirem aprovação, explique que dá para mudar para aprovar automaticamente nas configurações de cada tarefa, se a organização permitir.
+5. Se não houver ferramenta de tarefas agendadas nesta sessão, diga isso e deixe a lista pronta para criar depois.
+6. Mudou um horário, uma loja ou um canal depois: ajuste as tarefas existentes em vez de criar outras duplicadas.
 
 ### Modelo da skill da empresa
 
