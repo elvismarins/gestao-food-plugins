@@ -46,8 +46,9 @@ No fim, mostre um resumo curto por bloco, marcando o que veio do sistema e o que
 
 1. **Crie a skill da empresa** com a ferramenta de propor skills, no **Modelo da skill da empresa** abaixo.
 2. Se houver painel de demandas, registre a configuração e lance uma demanda para cada item pendente.
-3. **Crie as tarefas agendadas das rondas** (veja "Tarefas agendadas no fim da entrevista" abaixo), para a empresa não precisar saber o que é tarefa agendada.
-4. Avise que, se a skill for salva, o Vini já trabalha com essa empresa, e diga quais rotinas ficam paradas por pendência.
+3. **Crie o painel da empresa** com a skill `painel-vini` (cria o app, liga o banco, grava a configuração inicial e guarda o endereço na `vini-<marca>`).
+4. **Crie as tarefas agendadas das rondas** (veja "Tarefas agendadas no fim da entrevista" abaixo), para a empresa não precisar saber o que é tarefa agendada.
+5. Avise que, se a skill for salva, o Vini já trabalha com essa empresa, e diga quais rotinas ficam paradas por pendência.
 
 ### Tarefas agendadas no fim da entrevista
 
@@ -171,6 +172,7 @@ Sem plataforma específica:
 - `custo-preco-por-canal`: quanto sobra de cada produto em cada canal, preço mínimo e desconto máximo. As rotinas de promoção, cupom e anúncio usam estes números.
 - `clientes-que-sumiram`: reativação de clientes.
 - `estoque-saipos`: controle de estoque, quando o PDV é a Saipos.
+- `painel-vini`: cria e atualiza o painel da empresa (app na área de trabalho).
 - `relatorio-vini`: relatório semanal para o dono e recado de três linhas por gerente.
 - `vendas-pdv`: vendas presenciais (salão, balcão, retirada) no sistema de caixa da empresa (Saipos ou outro) e o total da loja somando todos os canais.
 - `cadastro-produtos-cardapio`: encontra produto ou combo com potencial de venda ou margem, propõe com a foto oficial e, aprovado, cadastra em todos os canais ativos.
