@@ -122,6 +122,7 @@ Cada rotina tem uma skill própria por plataforma. O Vini decide qual rotina rod
 |---|---|---|---|
 | Desempenho | `desempenho-ifood` | `desempenho-99food` | `desempenho-cardapioweb` |
 | Promoções e cupons | `promocoes-ifood` | `promocoes-99food` | `cupons-cardapioweb` |
+| Campanhas de WhatsApp | não há | não há | `campanhas-whatsapp-cardapioweb` |
 | Auditoria de promoções | `auditoria-promocoes-ifood` | `auditoria-promocoes-99food` | dentro de `cupons-cardapioweb` |
 | Anúncios | `ads-ifood` | `anuncios-99food` | não há |
 | Avaliações | `avaliacoes-ifood` | `avaliacoes-99food` | não há |
