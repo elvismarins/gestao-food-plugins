@@ -1,0 +1,12 @@
+{
+  "name": "gestao-food",
+  "owner": { "name": "Gestão Food" },
+  "metadata": { "description": "Agentes de gestão para food service." },
+  "plugins": [
+    {
+      "name": "vini",
+      "source": "./plugins/vini",
+      "description": "Vini, gestor de aplicativos e vendas de delivery e salão: iFood, 99Food, CardápioWeb e PDV (Saipos ou outro)."
+    }
+  ]
+}
