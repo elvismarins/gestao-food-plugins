@@ -16,7 +16,7 @@ O painel é onde a empresa trabalha no dia a dia: vê alertas e números, aprova
 
 1. Os arquivos do modelo estão na pasta desta skill, em `assets/`: `index.html` e os ícones `ic-sorriso.png`, `ic-carinho.png`, `ic-escuta.png`, `ic-piscadinha.png`. Localize a pasta (ela vem com o plugin sincronizado; procure por `painel-vini/assets/index.html`). Se não achar os arquivos no disco, leia o modelo no repositório do plugin (`plugins/vini/skills/painel-vini/assets/` em github.com/elvismarins/gestao-food-plugins) e grave uma cópia na pasta de trabalho.
 2. Copie os arquivos para a pasta de trabalho e não mude o código do modelo. Só troque o `<title>` para "Vini · <Nome da empresa>" (vira o nome do app).
-3. Crie o artefato com a ferramenta de artefatos (`publish_files`), enviando os 5 arquivos com os mesmos nomes, título "Vini · <Nome da empresa>", ícone `chart` e as capacidades `{"db": {}}`. Depois declare as capacidades completas com `declare_capabilities`: `{"db": {}, "desktop": {}}` (o desktop é o que permite instalar como app).
+3. Crie o artefato com a ferramenta de artefatos (`publish_files`), enviando os 5 arquivos com os mesmos nomes, título "Vini · <Nome da empresa>", ícone `chart` e as capacidades `{"db": {}}`. Depois declare as capacidades completas com `declare_capabilities`: `{"db": {}, "desktop": {}, "dictation": {}}` (o desktop permite instalar como app; o dictation liga o microfone do campo "Peça algo ao Vini").
 4. Guarde o endereço e o identificador do painel na configuração da empresa (`vini-<marca>`, seção "Painel") e em `claude/config-painel.md`. As rondas usam esse endereço para gravar os dados.
 
 ## 3. Configuração inicial no banco do painel
