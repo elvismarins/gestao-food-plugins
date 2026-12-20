@@ -46,7 +46,7 @@ Canal sempre como `ifood`, `99food` ou `cardapioweb` (outros canais aparecem com
 
 1. Diga à pessoa que o painel está pronto e que ele se enche de números depois da primeira ronda (ou do botão Atualizar).
 2. Ensine a instalar: abrir o painel no **app do Claude no computador** e clicar em **Instalar como app**. O ícone do Vini fica na área de trabalho, com o número de aprovações pendentes.
-   No celular: abrir o link do painel no navegador (Safari no iPhone, Chrome no Android) e tocar em **Instalar no celular**; o painel mostra o passo a passo para "Adicionar à tela inicial". O ícone do Vini fica na tela do celular, e o painel já se ajusta à tela pequena.
+   No celular: abrir o link do painel no navegador (Safari no iPhone, Chrome no Android) e tocar em **Instalar**; o painel mostra o passo a passo para "Adicionar à tela inicial". O ícone do Vini fica na tela do celular, e o painel já se ajusta à tela pequena.
 3. Explique em uma frase que o painel não é em tempo real: o que ela pede, aprova ou atualiza é feito na próxima ronda do painel (a cada 15–30 min); urgente vai no chat.
 
 ## 5. Atualizar um painel que já existe
