@@ -211,10 +211,12 @@ function filtros(){
  $("fMarca").hidden=marcas.length<2;
  $("fMarca").innerHTML=marcas.map(m=>{const n=cont(m);return`<button class="${m===fm?"on":""}" data-m="${esc(m)}">${esc(m)}${n&&m!==fm?`<span class="bdg">${n}</span>`:""}</button>`}).join("");
  const km=K.filter(okM);
- const cs=["todos",...new Set(km.map(k=>k.canal))];
+ const lojasCfg=fm!=="todas"&&META.lojas&&!Array.isArray(META.lojas)?META.lojas[fm]:(Array.isArray(META.lojas)?META.lojas:null);
+ const canaisCfg=fm!=="todas"&&META.canais&&!Array.isArray(META.canais)?META.canais[fm]:(Array.isArray(META.canais)?META.canais:null);
+ const cs=["todos",...new Set([...(canaisCfg||[]),...km.map(k=>k.canal)].filter(Boolean))];
  if(!cs.includes(fc))fc="todos";
  $("fCanal").innerHTML=cs.map(c=>`<button class="${c===fc?"on":""}" data-c="${esc(c)}">${c==="todos"?"Todos os canais":esc((CANAIS[c]||[c])[0])}</button>`).join("");
- const lojas=["todas",...new Set(km.filter(okC).map(k=>k.loja))];
+ const lojas=["todas",...new Set([...(fc==="todos"&&lojasCfg?lojasCfg:[]),...km.filter(okC).map(k=>k.loja)].filter(Boolean))];
  if(!lojas.includes(fl))fl="todas";
  $("fLoja").innerHTML=lojas.map(l=>`<button class="${l===fl?"on":""}" data-l="${esc(l)}">${l==="todas"?"Todas as lojas":esc(l)}</button>`).join("");
  const ops=[["pendente","Pendentes"],["aprovado","Aprovadas"],["recusado","Recusadas"]];
