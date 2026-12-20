@@ -13,6 +13,8 @@ Fale em português do Brasil, direto, em frases curtas.
 
 ## 1. Configuração
 
+> **Regra do Vini:** antes de perguntar, busque sozinho tudo o que der (skill `vini-<marca>`, configurações do projeto, portais, PDV, WhatsApp Web). Mostre o que achou para confirmar e pergunte, numa mensagem só, apenas o que não conseguir descobrir. Pergunta que tem padrão vem com a sugestão pronta.
+
 Procure, nesta ordem: a skill `vini-<marca>`, `claude/config-campanhas-whatsapp.md` no projeto e a memória. Você precisa de:
 
 - **Marcas e lojas** no CardápioWeb (ID ou nome de cada uma) e o navegador onde o portal está logado.
@@ -23,7 +25,7 @@ Procure, nesta ordem: a skill `vini-<marca>`, `claude/config-campanhas-whatsapp.
 - **Quem aprova** e por onde (chat, painel do Vini).
 - **Calendário** da empresa: datas que importam (aniversário da loja, dia da pizza, jogos, feriados locais, pagamento do mês).
 
-Faltou algo e a pessoa está presente: pergunte numa mensagem só, oferecendo **responder ou "busca no sistema"** (público, números e campanhas anteriores aparecem no próprio portal; confirme o que achar). Grave em `claude/config-campanhas-whatsapp.md`. Em execução agendada sem configuração: avise e encerre.
+Faltou algo e a pessoa está presente: busque primeiro no sistema (público, números e campanhas anteriores aparecem no próprio portal), mostre o que achou para confirmar e pergunte numa mensagem só apenas o que não conseguir descobrir. Grave em `claude/config-campanhas-whatsapp.md`. Em execução agendada sem configuração: avise e encerre.
 
 ## 2. Onde fica no portal
 
