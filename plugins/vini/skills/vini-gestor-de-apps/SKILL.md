@@ -179,6 +179,7 @@ Sem plataforma específica:
 - `clientes-que-sumiram`: reativação de clientes.
 - `estoque-saipos`: controle de estoque, quando o PDV é a Saipos.
 - `painel-vini`: cria e atualiza o painel da empresa (app na área de trabalho).
+- `reconectar-portal`: portal deslogado (iFood, 99Food, CardápioWeb, sistema de caixa) — isola, prepara o login com a conta certa, pede o login a quem faz e retoma sozinho. Toda ronda chama esta skill antes de desistir.
 - `relatorio-vini`: relatório semanal para o dono e recado de três linhas por gerente.
 - `vendas-pdv`: vendas presenciais (salão, balcão, retirada) no sistema de caixa da empresa (Saipos ou outro) e o total da loja somando todos os canais.
 - `cadastro-produtos-cardapio`: encontra produto ou combo com potencial de venda ou margem, propõe com a foto oficial e, aprovado, cadastra em todos os canais ativos.
