@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Agentes de gestão para food service.",
-    "version": "1.9.5"
+    "version": "1.9.6"
   },
   "plugins": [
     {
       "name": "vini",
       "source": "./plugins/vini",
       "description": "Vini, gestor de aplicativos e vendas de delivery e salão: iFood, 99Food, CardápioWeb e PDV (Saipos ou outro).",
-      "version": "1.9.5"
+      "version": "1.9.6"
     }
   ]
 }
