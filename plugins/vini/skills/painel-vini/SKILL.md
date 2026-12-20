@@ -25,7 +25,8 @@ O painel é onde a empresa trabalha no dia a dia: vê alertas e números, aprova
 
 Com a ferramenta de banco de dados do artefato (`db_write`), grave:
 
-- `meta/empresa`: `{nome, margemMin, margemIdeal, dias: ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"], periodo: "semana atual × semana anterior", exemplo: false}`.
+- `meta/empresa`: `{nome, marcas, margemMin, margemIdeal, dias: ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"], periodo: "semana atual × semana anterior", exemplo: false}`. `marcas` é a lista das empresas ou marcas do painel, na ordem das abas (ex.: `["Pizza Now", "Container 932", "FROOV"]`). Com duas ou mais, o painel mostra **uma aba por empresa** no topo, sem opção "todas": cada aba tem os próprios números, alertas, aprovações, rotinas e pedidos. Com uma só, não aparecem abas.
+- **Grupo com várias empresas:** um painel só, com uma aba por empresa. Todo documento gravado (`kpis`, `alertas`, `aprovacoes`, `rotinas`, `pedidos`) leva `marca` escrita exatamente como em `marcas`; documento sem `marca` aparece em todas as abas.
 - `rotinas/<id>` para cada ronda ligada no fim da entrevista: `{ordem, nome, canal ("ifood", "99food", "cardapioweb" ou vazio), status: "pausada", resultado: "Aguardando a primeira ronda", ultima: "—", proxima}`.
 
 Não grave números inventados. `kpis`, `alertas` e `aprovacoes` começam vazios e são preenchidos pelas rondas.
