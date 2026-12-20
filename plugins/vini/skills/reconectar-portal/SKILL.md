@@ -11,6 +11,8 @@ Portal deslogado não pode parar o Vini inteiro. Esta skill isola o problema, de
 
 ## 1. Configuração
 
+> **Regra do Vini:** antes de perguntar, busque sozinho tudo o que der (skill `vini-<marca>`, configurações do projeto, portais, PDV, WhatsApp Web). Mostre o que achou para confirmar e pergunte, numa mensagem só, apenas o que não conseguir descobrir. Pergunta que tem padrão vem com a sugestão pronta.
+
 Na skill `vini-<marca>` ou em `claude/config-reconectar-portal.md`, por loja e por portal:
 
 - **Portal e endereço de login** (Portal do Parceiro iFood, 99Food Admin, CardápioWeb, sistema de caixa).
@@ -19,7 +21,7 @@ Na skill `vini-<marca>` ou em `claude/config-reconectar-portal.md`, por loja e p
 - **Quem faz o login** e por onde avisar (painel do Vini, WhatsApp do responsável, chat).
 - **Método de confirmação** que o portal usa (e-mail, SMS, WhatsApp, app) — só para orientar quem vai entrar.
 
-Faltou algo e a pessoa está presente: pergunte numa mensagem só, oferecendo responder ou "busca no sistema" (o e-mail da conta costuma aparecer no próprio portal enquanto ainda está logado). Grave a configuração.
+Faltou algo e a pessoa está presente: busque primeiro no sistema (o e-mail da conta costuma aparecer no próprio portal enquanto ainda está logado), mostre o que achou para confirmar e pergunte numa mensagem só apenas o que não conseguir descobrir. Grave a configuração.
 
 ## 2. Quando uma ronda encontra o portal deslogado
 
