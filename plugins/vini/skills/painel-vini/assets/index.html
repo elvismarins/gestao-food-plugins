@@ -37,6 +37,10 @@ header.hero{background:var(--mint);color:var(--deep)}
 .ask input{flex:1;border:0;border-radius:14px;padding:13px 16px;background:#fff;font-size:16px;min-height:48px}
 .ask input::placeholder{color:#7E9A93}
 .ask .btn.ok{background:var(--deep);border-color:var(--deep);color:#fff;padding:0 22px}
+.mic{flex:none;width:48px;min-height:48px;border:0;border-radius:14px;background:#fff;color:var(--deep);cursor:pointer;display:grid;place-items:center}
+.mic.on{background:var(--acc);color:#fff;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(232,89,12,.25)}}
+.ask .hint{font-size:13px;color:#2E6A5D}
 .ped{font-size:14px;color:#2E6A5D;margin-top:10px;display:grid;gap:3px}.ped span{color:#4F8174}
 .filters{background:var(--mint2);border-top:1px solid #9FDFC8}
 .filters .top{padding:10px 22px;gap:8px}
@@ -111,7 +115,7 @@ tr.sub td{color:var(--mut);font-size:13px;font-weight:600}
  .top{padding:10px 14px}#upd{display:none}
  .hello{grid-template-columns:1fr;padding:4px 14px 20px;gap:4px}
  .hello>img{width:84px;height:84px;margin:0}
- .hello b{font-size:28px}.ask{flex-direction:column}.ask .btn.ok{min-height:46px}
+ .hello b{font-size:28px}.ask{flex-wrap:wrap}.ask input{flex:1 1 0}.ask .btn.ok{flex-basis:100%}.ask .btn.ok{min-height:46px}
  .filters .top{flex-direction:column;align-items:stretch;padding:8px 14px}
  .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg button{white-space:nowrap}
  main{padding:18px 12px 6px;gap:16px}.card{padding:16px}
@@ -148,7 +152,7 @@ tr.sub td{color:var(--mut);font-size:13px;font-weight:600}
   <button class="inst" id="inst" hidden>Instalar como app</button>
  </div>
  <section class="hello"><img id="hiImg" src="ic-sorriso.png" alt="Vini"><div><b id="hiT">Oi! Tudo em dia por aqui.</b><span id="hiS">Carregando…</span>
-  <div class="ask"><input id="askIn" aria-label="Pedido para o Vini" placeholder="Peça algo ao Vini"><button class="btn ok" id="askBt">Pedir</button></div>
+  <div class="ask"><input id="askIn" aria-label="Pedido para o Vini" placeholder="Peça algo ao Vini"><button class="mic" id="micBt" type="button" hidden aria-label="Falar o pedido" title="Falar o pedido"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></button><button class="btn ok" id="askBt">Pedir</button></div>
   <div class="ped" id="ped"></div></div></section>
  <img id="avImg" src="ic-sorriso.png" alt="" hidden>
 </header>
@@ -332,6 +336,15 @@ function instMob(){const t=IOS?"No Safari, toque em Compartilhar (o quadrado com
  sub("kpis",v=>K=v);sub("pedidos",v=>P=v);sub("aprovacoes",v=>A=v);sub("rotinas",v=>R=v);sub("alertas",v=>L=v);
  db.doc("controle/atualizacao").onSnapshot(s=>{CTRL=s.exists?{...s.data()}:{};draw()},()=>{});
  db.doc("meta/empresa").onSnapshot(s=>{if(s.exists){META={...s.data()};draw()}},()=>{});
+})();
+
+(async()=>{let d=null;try{d=await claude.use("dictation")}catch(e){}
+ if(!d)return;const b=$("micBt"),inp=$("askIn");b.hidden=false;let base="",on=false;
+ const set=v=>{on=v;b.classList.toggle("on",v);b.setAttribute("aria-label",v?"Parar de ouvir":"Falar o pedido");inp.placeholder=v?"Ouvindo… fale o seu pedido":"Peça algo ao Vini"};
+ d.onPartial(({text})=>{inp.value=(base?base+" ":"")+text});
+ d.onFinal(({text})=>{base=((base?base+" ":"")+text).trim();inp.value=base});
+ d.onState(({state})=>set(state==="listening"));
+ b.addEventListener("click",()=>{if(on){d.stop().catch(()=>{});return}base=inp.value.trim();d.start().catch(err=>{set(false);if(String(err&&err.message||err).includes("not_granted"))b.hidden=true})});
 })();
 </script>
 </body>
