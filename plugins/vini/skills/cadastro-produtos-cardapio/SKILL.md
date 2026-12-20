@@ -13,6 +13,8 @@ Fale em português do Brasil, direto, em frases curtas.
 
 ## 1. Configuração
 
+> **Regra do Vini:** antes de perguntar, busque sozinho tudo o que der (skill `vini-<marca>`, configurações do projeto, portais, PDV, WhatsApp Web). Mostre o que achou para confirmar e pergunte, numa mensagem só, apenas o que não conseguir descobrir. Pergunta que tem padrão vem com a sugestão pronta.
+
 Procure: a skill `vini-<marca>`, `claude/config-cadastro-produtos.md` e a memória. Você precisa de:
 
 - **Canais ativos** e lojas (IDs em cada canal), PDV, navegador.
@@ -22,7 +24,7 @@ Procure: a skill `vini-<marca>`, `claude/config-cadastro-produtos.md` e a memór
 - **Padrão de texto**: tom de voz, tamanho da descrição, palavras que usa ou evita.
 - **Quem aprova** produto, combo e preço.
 
-Faltou algo e a pessoa está presente: pergunte numa mensagem só, oferecendo **responder ou "busca no sistema"** (confirme o que achar). Grave em `claude/config-cadastro-produtos.md`. Em execução agendada sem configuração: avise e encerre.
+Faltou algo e a pessoa está presente: busque primeiro no sistema, mostre o que achou para confirmar e pergunte numa mensagem só apenas o que não conseguir descobrir. Grave em `claude/config-cadastro-produtos.md`. Em execução agendada sem configuração: avise e encerre.
 
 ## 2. Banco de imagens
 
