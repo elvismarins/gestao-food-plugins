@@ -277,9 +277,9 @@ function rotinas(){
 
 function humor(){const al=L.filter(x=>!x.resolvido),pe=A.filter(x=>(x.status||"pendente")==="pendente").length,alta=al.some(x=>x.nivel==="alta");
  let img="ic-carinho.png",t="Oi! Tudo em dia por aqui.",s="Nenhum alerta aberto e nada esperando você.";
- if(alta){img="ic-escuta.png";t="Tem coisa pedindo atenção.";s=al.length+" alerta(s) aberto(s)"+(pe?" e "+pe+" aprovação(ões) esperando você.":".");}
+ if(alta){img="ic-sorriso.png";t="Tem coisa pedindo atenção.";s=al.length+" alerta(s) aberto(s)"+(pe?" e "+pe+" aprovação(ões) esperando você.":".");}
  else if(pe){img="ic-piscadinha.png";t="Deixei umas ideias pra você aprovar.";s=pe+" aprovação(ões) na fila"+(al.length?" e "+al.length+" alerta(s).":".");}
- else if(al.length){img="ic-escuta.png";t="Estou de olho.";s=al.length+" alerta(s) aberto(s).";}
+ else if(al.length){img="ic-sorriso.png";t="Estou de olho.";s=al.length+" alerta(s) aberto(s).";}
  $("hiImg").src=img;$("hiT").textContent=t;$("hiS").textContent=s;
  const pd=P.slice().sort((a,b)=>String(b.criado||"").localeCompare(String(a.criado||""))).slice(0,4);
  $("ped").innerHTML=pd.map(x=>`<div>${x.status==="feito"?"✓":x.status==="andamento"?"⏳":"•"} ${esc(x.texto)} <span>· ${esc(x.status==="feito"?"feito":x.status==="andamento"?"em andamento":"na fila do Vini")}${x.resposta?" — "+esc(x.resposta):""}</span></div>`).join("");
