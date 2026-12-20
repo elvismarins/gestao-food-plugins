@@ -215,11 +215,12 @@ Calcule a pauta pelo tempo: em 10 minutos, 1 frase + até 3 decisões; em 30 min
 O painel guarda no banco dele o que a pessoa faz: aprovações, pedidos (coleção `pedidos`) e o botão **Atualizar** (documento `controle/atualizacao`, com `status: "pedida"`). Ele não chama o Vini sozinho: quem atende é a **ronda do painel**, leve, a cada 15–30 minutos, além das rondas automáticas.
 
 A cada execução da ronda do painel:
-1. Leia `controle/atualizacao`, os `pedidos` com `status: "fila"` e as `aprovacoes` decididas ainda não executadas. Nada novo → encerre na hora, sem abrir o Chrome.
+1. Leia `controle/atualizacao`, os `pedidos` com `status: "fila"` e as `aprovacoes` decididas ainda não executadas. Nada novo (e o painel já conferido hoje, item 6) → encerre na hora, sem abrir o Chrome.
 2. **Atualizar pedido**: marque `status: "andamento"`, rode as leituras do que mudou desde a última (desempenho e vendas dos canais ativos, alertas abertos), grave `kpis`, `alertas` e `rotinas` no banco do painel, atualize `meta/empresa.atualizado` com a hora e marque `controle/atualizacao` como `status: "feita"`. Se a pessoa filtrou marca ou loja, comece por elas.
 3. **Pedido do campo "Peça algo ao Vini"**: marque `andamento`, resolva com a skill certa (o que precisar de aprovação vira item em `aprovacoes`) e marque `feito` com uma `resposta` curta.
 4. **Aprovação decidida**: execute pela skill da plataforma e registre em `rotinas`.
 5. Use as ferramentas de banco de dados do artefato (db_get, db_list, db_write) com o endereço do painel da empresa, que fica na configuração `vini-<marca>`.
+6. **Uma vez por dia**, na primeira execução: confira se o painel está na versão do plugin e, se não estiver, atualize-o sozinho conforme a skill `painel-vini` (seção 5). Os dados do painel não são tocados.
 
 ## Modelo por tarefa (automático)
 
