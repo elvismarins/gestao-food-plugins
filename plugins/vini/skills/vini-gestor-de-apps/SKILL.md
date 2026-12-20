@@ -17,18 +17,22 @@ Procure, nesta ordem: uma skill chamada `vini-<marca>`, as instruções do proje
 
 A entrevista coleta, de uma vez, tudo o que as skills de rotina precisam. Depois dela, nenhuma skill de rotina precisa entrevistar de novo: todas leem a skill `vini-<marca>`.
 
-### Como perguntar
+### Como perguntar: buscar primeiro, perguntar só o que não dá para buscar
 
-- Um bloco por mensagem, na ordem. Use o que a pessoa já disse e o que já existe em configurações antigas (`claude/config-*.md` do projeto, memória); não repita perguntas respondidas.
-- **Em cada bloco, ofereça duas opções:** a pessoa **responde**, ou diz **"busca no sistema"** e o Vini vai buscar. Deixe isso claro no começo: "Pode me responder ou mandar eu buscar no sistema."
-- Pode ser por item: "o horário eu te digo, as taxas busca no iFood".
-- Quando a pessoa mandar buscar: busque na fonte indicada na tabela abaixo, só leitura, sem mudar nada. No fim do bloco, **mostre o que encontrou para ela confirmar**. Dado buscado e não confirmado não entra na configuração.
-- Se não achar no sistema, diga onde procurou e pergunte. Se ela não souber, anote "calcular" (números) ou "pendente" e siga; a skill de rotina que precisar avisa antes de rodar.
-- Login, senha e código: nunca digite. Se o portal pedir, peça para a pessoa entrar e siga com os outros blocos.
+O dono tem pouco tempo. A regra é: **o Vini busca sozinho tudo o que estiver nos sistemas e só pergunta o que nenhum sistema mostra**. Nada de perguntar dado que dá para ler num portal.
+
+1. **Antes da primeira pergunta, busque.** Diga em uma linha: "Vou olhar seus sistemas e volto só com o que eu não conseguir descobrir." Depois, sem perguntar nada, percorra as fontes da coluna "Onde o Vini busca" para todos os blocos: navegadores conectados (`list_connected_browsers` e abas abertas), portais logados, PDV, WhatsApp Web, configurações antigas (`claude/config-*.md` do projeto, memória) e o que a pessoa já disse na conversa. Só leitura, sem mudar nada.
+2. **Mostre o que encontrou numa mensagem só**, organizada por bloco, para a pessoa confirmar de uma vez ("Encontrei isto. Está certo? Corrija só o que estiver errado."). Dado buscado e não confirmado não entra na configuração.
+3. **Pergunte só o que faltou**, tudo junto numa mensagem curta e numerada, começando pelo que trava mais rotinas. Em geral sobra só o que é decisão do dono: margens, impostos e custo fixo (se não houver DRE ou planilha), regras de preço e desconto, verba, autonomia e aprovações, e o encontro (bloco 10). Pergunta que admite padrão vem com a sugestão pronta, para a pessoa só dizer "ok" (ex.: rondas e relatório no padrão abaixo; tom de voz copiado das respostas antigas).
+4. **Não pergunte o que dá para descobrir depois.** Se um dado não apareceu agora mas pode ser buscado mais tarde (portal deslogado, relatório que ainda não carregou), anote "pendente: buscar" e siga. Se a pessoa não souber um número, anote "calcular" e siga; a rotina que precisar avisa antes de rodar.
+5. **Portal deslogado:** não pergunte nada sobre ele. Use a skill `reconectar-portal` para pedir o login uma vez e continue com os outros portais.
+6. Login, senha e código: nunca digite.
+
+Meta: a entrevista inteira deve caber em **uma confirmação e uma rodada de perguntas**, com no máximo 10 perguntas. Se passar disso, corte o que tiver padrão e assuma o padrão, avisando no resumo.
 
 ### Blocos e onde buscar
 
-| # | Bloco | O que coletar | Onde buscar se pedirem |
+| # | Bloco | O que coletar | Onde o Vini busca (antes de perguntar) |
 |---|---|---|---|
 | 1 | **Empresa e lojas** | Marca, segmento, lojas (nome, cidade/bairro, CNPJ), delivery/retirada/salão, horário de funcionamento de cada loja, gerente de cada loja | Portal do iFood (lojas, CNPJ, horários), 99Food Admin, CardápioWeb (lojas e horários), Saipos (lojas) |
 | 2 | **Canais e sistemas** | Vende no iFood? 99Food? CardápioWeb/cardápio próprio? Outros? ("não" desliga o canal). Para cada canal ativo: **ID de cada loja**, plano (iFood Básico ou Entrega), comissão, taxa de pagamento online, mensalidade, entrega própria ou da plataforma. PDV. Navegador/computador onde cada portal está logado | Portais (ID e plano no cadastro da loja; comissão e taxas no Financeiro/contrato/repasses), PDV pela própria tela; navegadores conectados (`list_connected_browsers` e abas abertas) |
@@ -43,7 +47,7 @@ A entrevista coleta, de uma vez, tudo o que as skills de rotina precisam. Depois
 
 ### Fechamento
 
-No fim, mostre um resumo curto por bloco, marcando o que veio do sistema e o que está pendente, e peça confirmação. Confirmado:
+No fim, mostre um resumo curto por bloco, marcando o que veio do sistema, o que a pessoa respondeu, o que assumiu padrão e o que está pendente, e peça confirmação. Confirmado:
 
 1. **Crie a skill da empresa** com a ferramenta de propor skills, no **Modelo da skill da empresa** abaixo.
 2. Se houver painel de demandas, registre a configuração e lance uma demanda para cada item pendente.
@@ -144,9 +148,9 @@ Use junto com a skill vini-gestor-de-apps. Configurado em <data>. Fonte de cada 
 - ...
 ```
 
-Para mudar um dado depois: refaça só o bloco correspondente (com as mesmas duas opções) e proponha a skill da empresa atualizada.
+Para mudar um dado depois: busque de novo o que der, pergunte só o que faltar e proponha a skill da empresa atualizada.
 
-**Regra para as skills de rotina:** procurem primeiro a skill `vini-<marca>`. Se o dado estiver lá, não perguntem. Só façam a entrevista própria se faltar algo; nesse caso, ofereçam também "busca no sistema" e, ao final, sugiram incluir o dado na skill da empresa.
+**Regra para as skills de rotina:** procurem primeiro a skill `vini-<marca>`. Se o dado estiver lá, não perguntem. Se faltar algo, busquem primeiro no sistema e só perguntem o que não acharem; ao final, sugiram incluir o dado na skill da empresa.
 
 ## Conta de cada pedido (sempre)
 
