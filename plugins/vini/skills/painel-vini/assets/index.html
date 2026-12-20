@@ -43,6 +43,13 @@ header.hero{background:var(--mint);color:var(--deep)}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(232,89,12,.25)}}
 .ask .hint{font-size:13px;color:#2E6A5D}
 .ped{font-size:14px;color:#2E6A5D;margin-top:10px;display:grid;gap:3px}.ped span{color:#4F8174}
+.emptabs{max-width:1240px;margin:0 auto;padding:0 22px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1.5px solid #8FDCC2}
+.emptabs::-webkit-scrollbar{display:none}
+.emptabs[hidden]{display:none}
+.emptabs button{flex:none;border:0;background:transparent;color:#1F5E51;font-size:16px;font-weight:600;padding:12px 16px 11px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap;position:relative}
+.emptabs button:hover{background:rgba(255,255,255,.35)}
+.emptabs button.on{background:var(--paper);color:var(--deep)}
+.emptabs button .bdg{display:inline-block;margin-left:7px;min-width:20px;padding:0 6px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;line-height:20px;text-align:center}
 .filters{background:var(--mint2);border-top:1px solid #9FDFC8}
 .filters .top{padding:10px 22px;gap:8px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
@@ -113,6 +120,7 @@ tr.sub td{color:var(--mut);font-size:13px;font-weight:600}
 .foot{color:var(--mut);font-size:13px;text-align:center;padding:6px 0 26px}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi:nth-child(3n+1){border-left:0}.kpi:nth-child(n+4){border-top:1px solid var(--line)}.grid2{grid-template-columns:1fr}.grid2>section.card{order:-1}}
 @media(max-width:640px){
+ .emptabs{padding:0 10px}.emptabs button{font-size:15px;padding:10px 12px}
  .top{padding:10px 14px}#upd{display:none}
  .hello{grid-template-columns:1fr;padding:4px 14px 20px;gap:4px}
  .hello>img{width:84px;height:84px;margin:0}
@@ -154,13 +162,13 @@ tr.sub td{color:var(--mut);font-size:13px;font-weight:600}
   <button class="btn" id="refresh" title="Pede ao Vini para puxar os dados agora">⟳ Atualizar</button>
   <button class="inst" id="inst" hidden>Instalar como app</button>
  </div>
+ <nav class="emptabs" id="fMarca" aria-label="Empresas" hidden></nav>
  <section class="hello"><img id="hiImg" src="ic-sorriso.png" alt="Vini"><div><b id="hiT">Oi! Tudo em dia por aqui.</b><span id="hiS">Carregando…</span>
   <div class="ask"><input id="askIn" aria-label="Pedido para o Vini" placeholder="Peça algo ao Vini"><button class="mic" id="micBt" type="button" hidden aria-label="Falar o pedido" title="Falar o pedido"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></button><button class="btn ok" id="askBt">Pedir</button></div>
   <div class="ped" id="ped"></div></div></section>
  <img id="avImg" src="ic-sorriso.png" alt="" hidden>
 </header>
 <nav class="filters" aria-label="Filtros"><div class="top">
- <div class="seg" id="fMarca"></div>
  <div class="seg" id="fCanal"></div>
  <div class="seg" id="fLoja"></div>
 </div></nav>
@@ -197,9 +205,11 @@ const pct=v=>(Number(v)||0).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%
 const dl=(v,inv)=>{if(v==null||isNaN(v))return'<span class="d nt">—</span>';const up=v>0,good=inv?!up:up;return`<span class="d ${v===0?"nt":good?"up":"dn"}">${up?"▲":v<0?"▼":"•"} ${pct(Math.abs(v))}</span>`};
 
 function filtros(){
- const marcas=[...new Set(K.map(k=>k.marca).filter(Boolean))];
+ const marcas=Array.isArray(META.marcas)&&META.marcas.length?META.marcas.slice():[...new Set([...K,...L,...A].map(k=>k.marca).filter(Boolean))];
+ if(marcas.length){if(!marcas.includes(fm)){let s=null;try{s=localStorage.getItem("vini-marca")}catch(e){}fm=marcas.includes(s)?s:marcas[0]}}else fm="todas";
+ const cont=m=>A.filter(x=>(x.status||"pendente")==="pendente"&&x.marca===m).length+L.filter(x=>!x.resolvido&&x.nivel==="alta"&&x.marca===m).length;
  $("fMarca").hidden=marcas.length<2;
- $("fMarca").innerHTML=["todas",...marcas].map(m=>`<button class="${m===fm?"on":""}" data-m="${esc(m)}">${m==="todas"?"Todas as marcas":esc(m)}</button>`).join("");
+ $("fMarca").innerHTML=marcas.map(m=>{const n=cont(m);return`<button class="${m===fm?"on":""}" data-m="${esc(m)}">${esc(m)}${n&&m!==fm?`<span class="bdg">${n}</span>`:""}</button>`}).join("");
  const km=K.filter(okM);
  const cs=["todos",...new Set(km.map(k=>k.canal))];
  if(!cs.includes(fc))fc="todos";
@@ -267,7 +277,7 @@ function alertas(){
 }
 
 function aprovacoes(){
- const pend=A.filter(x=>(x.status||"pendente")==="pendente").length;$("nAp").textContent=pend;
+ const pend=A.filter(x=>(x.status||"pendente")==="pendente"&&okM(x)).length;$("nAp").textContent=pend;
  const a=A.filter(x=>(x.status||"pendente")===fa&&okM(x)&&okL(x)&&okC(x)).sort((p,q)=>String(q.criado||"").localeCompare(String(p.criado||"")));
  $("ap").innerHTML=a.length?a.map(x=>{const c=x.canal?(CANAIS[x.canal]||[x.canal])[0]:"";
   const sob=x.sobra!=null?`<span class="pill ${META.margemMin!=null&&x.sobra<META.margemMin?"p-cr":"p-ok"}">sobra ${pct(x.sobra)}</span>`:"";
@@ -277,22 +287,22 @@ function aprovacoes(){
 }
 
 function rotinas(){
- const r=R.filter(x=>okC(x)).sort((a,b)=>(a.ordem||99)-(b.ordem||99));
+ const r=R.filter(x=>okC(x)&&okM(x)).sort((a,b)=>(a.ordem||99)-(b.ordem||99));
  $("rot").innerHTML=r.length?r.map(x=>{const s=ST[x.status]||ST.pausada;const c=x.canal?(CANAIS[x.canal]||[x.canal])[0]:"Todos";
   return`<div class="r"><span class="s" style="background:${s[0]}" title="${s[1]}"></span><div><b>${esc(x.nome)} <span style="font-weight:400">· ${esc(c)}</span></b><span>${esc(x.resultado||"")}</span></div><div class="w">${esc(x.ultima||"—")}<br>próx. ${esc(x.proxima||"—")}</div></div>`}).join(""):'<div class="empty">Nenhuma rotina registrada.</div>';
 }
 
-function humor(){const al=L.filter(x=>!x.resolvido),pe=A.filter(x=>(x.status||"pendente")==="pendente").length,alta=al.some(x=>x.nivel==="alta");
+function humor(){const al=L.filter(x=>!x.resolvido&&okM(x)),pe=A.filter(x=>(x.status||"pendente")==="pendente"&&okM(x)).length,peAll=A.filter(x=>(x.status||"pendente")==="pendente").length,alta=al.some(x=>x.nivel==="alta");
  let img=IC.carinho,t="Oi! Tudo em dia por aqui.",s="Nenhum alerta aberto e nada esperando você.";
  if(alta){img=IC.sorriso;t="Tem coisa pedindo atenção.";s=al.length+" alerta(s) aberto(s)"+(pe?" e "+pe+" aprovação(ões) esperando você.":".");}
  else if(pe){img=IC.piscadinha;t="Deixei umas ideias pra você aprovar.";s=pe+" aprovação(ões) na fila"+(al.length?" e "+al.length+" alerta(s).":".");}
  else if(al.length){img=IC.sorriso;t="Estou de olho.";s=al.length+" alerta(s) aberto(s).";}
  $("hiImg").src=img;$("hiT").textContent=t;$("hiS").textContent=s;
- const pd=P.slice().sort((a,b)=>String(b.criado||"").localeCompare(String(a.criado||""))).slice(0,4);
+ const pd=P.filter(okM).sort((a,b)=>String(b.criado||"").localeCompare(String(a.criado||""))).slice(0,4);
  $("ped").innerHTML=pd.map(x=>`<div>${x.status==="feito"?"✓":x.status==="andamento"?"⏳":"•"} ${esc(x.texto)} <span>· ${esc(x.status==="feito"?"feito":x.status==="andamento"?"em andamento":"na fila do Vini")}${x.resposta?" — "+esc(x.resposta):""}</span></div>`).join("");
- if(DESK&&DESK.app)DESK.app.dock.setBadge(pe?String(pe):"").catch(()=>{});}
+ if(DESK&&DESK.app)DESK.app.dock.setBadge(peAll?String(peAll):"").catch(()=>{});}
 function draw(){humor();filtros();kpis();tabela();grafico();alertas();aprovacoes();rotinas();
- $("emp").textContent=META.nome||"Painel";$("ex").hidden=!META.exemplo;
+ $("emp").textContent=(fm!=="todas"&&(META.marcas||[]).length>1)?fm:(META.nome||"Painel");$("ex").hidden=!META.exemplo;
  let u=META.atualizado?"Atualizado "+META.atualizado:"Gestor de apps e vendas";
  if(CTRL.status==="pedida")u+=" · atualização pedida às "+(CTRL.pedidoHora||"")+", sai na próxima ronda";
  else if(CTRL.status==="andamento")u+=" · atualizando agora…";
@@ -302,7 +312,7 @@ function draw(){humor();filtros();kpis();tabela();grafico();alertas();aprovacoes
 
 document.addEventListener("click",async e=>{
  const t=e.target.closest("button");if(!t)return;
- if(t.dataset.m){fm=t.dataset.m;draw();return}
+ if(t.dataset.m){fm=t.dataset.m;try{localStorage.setItem("vini-marca",fm)}catch(e){}draw();return}
  if(t.dataset.l){fl=t.dataset.l;draw();return}
  if(t.dataset.c){fc=t.dataset.c;draw();return}
  if(t.dataset.a){fa=t.dataset.a;draw();return}
