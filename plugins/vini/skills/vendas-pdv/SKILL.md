@@ -11,6 +11,8 @@ Fale em português do Brasil, direto, em frases curtas.
 
 ## 1. Configuração
 
+> **Regra do Vini:** antes de perguntar, busque sozinho tudo o que der (skill `vini-<marca>`, configurações do projeto, portais, PDV, WhatsApp Web). Mostre o que achou para confirmar e pergunte, numa mensagem só, apenas o que não conseguir descobrir. Pergunta que tem padrão vem com a sugestão pronta.
+
 Procure: a skill `vini-<marca>`, `claude/config-vendas-pdv.md` e a memória. Você precisa de:
 
 - **Qual PDV** cada loja usa (Saipos, Consumer, Goomer, Anota Aí, outro) e o endereço de acesso; navegador onde está logado.
@@ -19,7 +21,7 @@ Procure: a skill `vini-<marca>`, `claude/config-vendas-pdv.md` e a memória. Voc
 - **Custos do presencial**: taxa de cartão/maquininha por bandeira ou média, taxa de serviço (10%) se houver e se entra na receita, garçom/comissão, e o que mais incidir.
 - **Horário do salão** por loja e metas de venda, se houver.
 
-Faltou algo e a pessoa está presente: pergunte numa mensagem só, oferecendo **responder ou "busca no sistema"** (cadastro de lojas, formas de pagamento e canais aparecem no próprio PDV; confirme o que achar). Grave em `claude/config-vendas-pdv.md`. Em execução agendada sem configuração: avise e encerre.
+Faltou algo e a pessoa está presente: busque primeiro no sistema (cadastro de lojas, formas de pagamento e canais aparecem no próprio PDV), mostre o que achou para confirmar e pergunte numa mensagem só apenas o que não conseguir descobrir. Grave em `claude/config-vendas-pdv.md`. Em execução agendada sem configuração: avise e encerre.
 
 ## 2. Onde ler
 
