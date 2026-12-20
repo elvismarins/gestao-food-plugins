@@ -19,7 +19,8 @@ O painel é onde a empresa trabalha no dia a dia: vê alertas e números, aprova
    - senão, **pare e avise**: "Não encontrei o modelo do painel. Confira se o plugin vini está instalado e ligado nesta conta (Plugins → gestao-food-plugins → vini) e se não há cópias soltas das skills do Vini." Não crie um painel improvisado.
 2. Copie os arquivos para a pasta de trabalho e não mude o código do modelo. Só troque o `<title>` para "Vini · <Nome da empresa>" (vira o nome do app).
 3. Crie o artefato com a ferramenta de artefatos (`publish_files`), enviando o `index.html` (e os `ic-*.png`, se estiverem na pasta) com os mesmos nomes, título "Vini · <Nome da empresa>", ícone `chart` e as capacidades `{"db": {}}`. Depois declare as capacidades completas com `declare_capabilities`: `{"db": {}, "desktop": {}, "dictation": {}}` (o desktop permite instalar como app; o dictation liga o microfone do campo "Peça algo ao Vini").
-4. Guarde o endereço e o identificador do painel na configuração da empresa (`vini-<marca>`, seção "Painel") e em `claude/config-painel.md`. As rondas usam esse endereço para gravar os dados.
+4. Grave `meta/painel` com `{versao: <versão do plugin>, atualizadoEm}` (seção 5).
+5. Guarde o endereço e o identificador do painel na configuração da empresa (`vini-<marca>`, seção "Painel") e em `claude/config-painel.md`. As rondas usam esse endereço para gravar os dados.
 
 ## 3. Configuração inicial no banco do painel
 
@@ -52,6 +53,17 @@ Canal sempre como `ifood`, `99food` ou `cardapioweb` (outros canais aparecem com
    No celular: abrir o link do painel no navegador (Safari no iPhone, Chrome no Android) e tocar em **Instalar**; o painel mostra o passo a passo para "Adicionar à tela inicial". O ícone do Vini fica na tela do celular, e o painel já se ajusta à tela pequena.
 3. Explique em uma frase que o painel não é em tempo real: o que ela pede, aprova ou atualiza é feito na próxima ronda do painel (a cada 15–30 min); urgente vai no chat.
 
-## 5. Atualizar um painel que já existe
+## 5. Atualizar um painel que já existe (automático)
 
-Quando o modelo do plugin mudar (versão nova), republique só os arquivos do modelo no painel da empresa (`publish_files` em modo patch, com o endereço guardado), sem apagar o banco. Os dados da empresa ficam.
+Todo painel guarda no banco a versão do modelo com que foi feito: `meta/painel` → `{versao: "<versão do plugin>", atualizadoEm}`. Grave esse documento ao criar o painel (seção 2) e a cada atualização.
+
+A ronda do painel confere uma vez por dia (na primeira execução do dia):
+1. Leia a versão do plugin instalado (`.claude-plugin/plugin.json` do plugin vini) e o `meta/painel.versao` do painel da empresa.
+2. Iguais → nada a fazer. Painel sem `meta/painel` ou com versão menor → atualize:
+   - pegue o `assets/index.html` do plugin, troque só o `<title>` para "Vini · <Nome da empresa>";
+   - republique no painel da empresa (`publish_files`, modo patch, só o `index.html`, com o endereço guardado). Não mexa no banco: alertas, aprovações, números e configuração ficam;
+   - se o modelo novo pedir capacidade nova (veja a seção 2), declare com `declare_capabilities` antes de republicar;
+   - grave `meta/painel` com a versão nova e registre em `rotinas` ("Painel atualizado para a versão X").
+3. Se não achar o modelo, não improvise: registre um alerta baixo "Painel não atualizado: modelo do plugin não encontrado" e siga.
+
+Assim, toda melhoria publicada no plugin chega sozinha aos painéis das empresas no dia seguinte, sem ninguém pedir.
