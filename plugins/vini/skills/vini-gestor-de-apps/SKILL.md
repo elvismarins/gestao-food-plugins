@@ -51,7 +51,7 @@ No fim, mostre um resumo curto por bloco, marcando o que veio do sistema, o que 
 
 1. **Crie a skill da empresa** com a ferramenta de propor skills, no **Modelo da skill da empresa** abaixo.
 2. Se houver painel de demandas, registre a configuração e lance uma demanda para cada item pendente.
-3. **Crie o painel da empresa** com a skill `painel-vini` (cria o app, liga o banco, grava a configuração inicial e guarda o endereço na `vini-<marca>`).
+3. **Crie o painel da empresa** com a skill `painel-vini` (cria o app a partir do modelo do plugin, liga o banco, grava a configuração inicial e guarda o endereço na `vini-<marca>`). Nunca desenhe um painel por conta própria: se a skill `painel-vini` ou o modelo não estiverem disponíveis, avise que o plugin vini precisa estar instalado e ligado.
 4. **Crie as tarefas agendadas das rondas** (veja "Tarefas agendadas no fim da entrevista" abaixo), para a empresa não precisar saber o que é tarefa agendada.
 5. Avise que, se a skill for salva, o Vini já trabalha com essa empresa, e diga quais rotinas ficam paradas por pendência.
 
