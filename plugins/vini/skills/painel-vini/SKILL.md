@@ -27,16 +27,17 @@ O painel é onde a empresa trabalha no dia a dia: vê alertas e números, aprova
 Com a ferramenta de banco de dados do artefato (`db_write`), grave:
 
 - `meta/empresa`: `{nome, marcas, margemMin, margemIdeal, dias: ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"], periodo: "semana atual × semana anterior", exemplo: false}`. `marcas` é a lista das empresas ou marcas do painel, na ordem das abas (ex.: `["Pizza Now", "Container 932", "FROOV"]`). Com duas ou mais, o painel mostra **uma aba por empresa** no topo, sem opção "todas": cada aba tem os próprios números, alertas, aprovações, rotinas e pedidos. Com uma só, não aparecem abas. Grave também `lojas` e `canais` por empresa, para os filtros de loja e canal aparecerem desde o primeiro dia, mesmo antes das rondas: `lojas: {"Pizza Now": ["Manaíra", "Intermares"], "FROOV": ["FROOV 001"]}` e `canais: {"Pizza Now": ["ifood", "99food", "cardapioweb"], "FROOV": ["cardapioweb"]}` (empresa única: listas simples, `lojas: [...]`, `canais: [...]`). O campo `loja` dos documentos usa exatamente esses nomes.
-- **Grupo com várias empresas:** um painel só, com uma aba por empresa. Todo documento gravado (`kpis`, `alertas`, `aprovacoes`, `rotinas`, `pedidos`) leva `marca` escrita exatamente como em `marcas`; documento sem `marca` aparece em todas as abas.
+- **Grupo com várias empresas:** um painel só, com uma aba por empresa. Todo documento gravado (`kpis`, `diario`, `alertas`, `aprovacoes`, `rotinas`, `pedidos`) leva `marca` escrita exatamente como em `marcas`; documento sem `marca` aparece em todas as abas.
 - `rotinas/<id>` para cada ronda ligada no fim da entrevista: `{ordem, nome, canal ("ifood", "99food", "cardapioweb" ou vazio), status: "pausada", resultado: "Aguardando a primeira ronda", ultima: "—", proxima}`.
 
-Não grave números inventados. `kpis`, `alertas` e `aprovacoes` começam vazios e são preenchidos pelas rondas.
+Não grave números inventados. `kpis`, `diario`, `alertas` e `aprovacoes` começam vazios e são preenchidos pelas rondas.
 
 ### Formato dos dados (as rondas gravam assim)
 
 | Coleção | Campos |
 |---|---|
 | `kpis/<marca>-<loja>-<canal>` | `marca, loja, canal, vendas, vendasAnt, pedidos, pedidosAnt, margem, margemAnt, nota, notaAnt, cancel, cancelAnt, serie` (7 valores de vendas por dia) |
+| `diario/<marca>-<loja>-<canal>-<AAAA-MM-DD>` | um documento por dia: `data` ("AAAA-MM-DD"), `marca, loja, canal, vendas, pedidos, cancel, margem, nota`. É daqui que sai o **filtro de data** do painel (Hoje, Ontem, 7 dias — o padrão —, Este mês, 30 dias e Personalizado), sempre comparando com o mesmo número de dias anteriores. Grave os últimos 60 dias na primeira ronda e, depois, o dia de ontem e o de hoje a cada leitura. Sem `diario`, o painel mostra só o `kpis` da semana. |
 | `alertas/<id>` | `nivel` ("alta", "media", "baixa"), `marca, loja, canal, texto, hora, resolvido` |
 | `aprovacoes/<id>` | `tipo, marca, loja, canal, titulo, detalhe, conta` (texto com a conta da margem), `sobra` (%), `status` ("pendente"), `criado` |
 | `rotinas/<id>` | `ordem, nome, canal, status` ("ok", "atencao", "erro", "pausada"), `resultado, ultima, proxima` |
@@ -56,6 +57,8 @@ Canal sempre como `ifood`, `99food` ou `cardapioweb` (outros canais aparecem com
 ## 5. Atualizar um painel que já existe (automático)
 
 Todo painel guarda no banco a versão do modelo com que foi feito: `meta/painel` → `{versao: "<versão do plugin>", atualizadoEm}`. Grave esse documento ao criar o painel (seção 2) e a cada atualização.
+
+Se `meta/painel.personalizado` for `true`, o painel ganhou telas feitas sob medida para aquela empresa: **não republique o modelo por cima**. Registre em `rotinas` que há versão nova do modelo e deixe a atualização para uma conversa, que leva as novidades sem apagar o que é personalizado.
 
 A ronda do painel confere uma vez por dia (na primeira execução do dia):
 1. Leia a versão do plugin instalado (`.claude-plugin/plugin.json` do plugin vini) e o `meta/painel.versao` do painel da empresa.
